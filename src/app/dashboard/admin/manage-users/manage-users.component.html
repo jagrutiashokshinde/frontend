@@ -1,0 +1,232 @@
+<!-- Header Section -->
+<div class="page-header">
+  <div class="header-content">
+    <h1 class="page-title">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="currentColor" stroke-width="2"/>
+        <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+        <path d="M23 21V19C23 18.1645 22.7155 17.3541 22.2094 16.6977C21.7033 16.0414 20.9999 15.5759 20.2 15.3726" stroke="currentColor" stroke-width="2"/>
+        <path d="M16 3.13C16.8604 3.35031 17.623 3.85071 18.1676 4.55232C18.7122 5.25392 19.0078 6.11683 19.0078 7.005C19.0078 7.89317 18.7122 8.75608 18.1676 9.45768C17.623 10.1593 16.8604 10.6597 16 10.88" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      Manage Users
+    </h1>
+    <p class="page-subtitle">View and manage all registered users</p>
+  </div>
+  
+  <div class="header-actions">
+    <button class="action-btn primary" (click)="fetchAllUsers()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+        <path d="M1 4V10H7M23 20V14H17M20.49 9C20.0847 7.58625 19.3094 6.31193 18.2398 5.31153C17.1703 4.31114 15.8487 3.62345 14.4134 3.31608C12.9781 3.00871 11.4892 3.09443 10.0957 3.56406C8.70218 4.03369 7.46071 4.87271 6.49 6M3.51 15C3.91525 16.4138 4.69063 17.6881 5.76021 18.6885C6.82979 19.6889 8.15135 20.3766 9.58664 20.6839C11.0219 20.9913 12.5108 20.9056 13.9043 20.4359C15.2978 19.9663 16.5393 19.1273 17.51 18" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      Refresh Users
+    </button>
+  </div>
+</div>
+
+<!-- Search Section -->
+<div class="search-section">
+  <div class="search-container">
+    <div class="search-box">
+      <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+        <path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      <input
+        type="number"
+        [(ngModel)]="selectedUserId"
+        placeholder="Search by User ID"
+        class="search-input"
+      />
+      <button class="search-btn" (click)="getUserById()">
+        Search
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Message Display -->
+<div *ngIf="message" class="message-container">
+  <div class="alert alert-info">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+      <path d="M12 16V12" stroke="currentColor" stroke-width="2"/>
+      <path d="M12 8H12.01" stroke="currentColor" stroke-width="2"/>
+    </svg>
+    {{ message }}
+  </div>
+</div>
+
+<!-- Single User Details -->
+<div class="content-section" *ngIf="userDetails">
+  <div class="section-header">
+    <h2 class="section-title">User Details</h2>
+    <button class="back-btn" (click)="clearUserDetails()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+        <path d="M19 12H5M12 19L5 12L12 5" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      Back to All Users
+    </button>
+  </div>
+  
+  <div class="user-card">
+    <div class="user-avatar">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+        <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" stroke-width="2"/>
+        <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+      </svg>
+    </div>
+    
+    <div class="user-info">
+      <div class="user-header">
+        <h3 class="user-name">{{ userDetails.name }}</h3>
+        <div class="user-roles">
+          <span class="role-badge" *ngFor="let role of userDetails.roles">{{ role }}</span>
+        </div>
+      </div>
+      
+      <div class="user-details-grid">
+        <div class="detail-item">
+          <div class="detail-label">User ID</div>
+          <div class="detail-value">#{{ userDetails.id }}</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Username</div>
+          <div class="detail-value">{{ userDetails.username }}</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Email</div>
+          <div class="detail-value">{{ userDetails.email }}</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Address</div>
+          <div class="detail-value">{{ userDetails.address }}</div>
+        </div>
+      </div>
+      
+      <div class="user-actions">
+        <button class="action-btn danger" (click)="deleteUser(userDetails.id)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <polyline points="3,6 5,6 21,6" stroke="currentColor" stroke-width="2"/>
+            <path d="M19,6V20C19,21 18,22 17,22H7C6,22 5,21 5,20V6M8,6V4C8,3 9,2 10,2H14C15,2 16,3 16,4V6" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          Delete User
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- All Users Table -->
+<div class="content-section" *ngIf="users.length && !userDetails">
+  <div class="section-header">
+    <h2 class="section-title">All Users ({{ users.length }})</h2>
+    <div class="view-options">
+      <button class="view-btn" [class.active]="viewMode === 'grid'" (click)="viewMode = 'grid'">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="3" width="7" height="7" stroke="currentColor" stroke-width="2"/>
+          <rect x="14" y="3" width="7" height="7" stroke="currentColor" stroke-width="2"/>
+          <rect x="14" y="14" width="7" height="7" stroke="currentColor" stroke-width="2"/>
+          <rect x="3" y="14" width="7" height="7" stroke="currentColor" stroke-width="2"/>
+        </svg>
+      </button>
+      <button class="view-btn" [class.active]="viewMode === 'table'" (click)="viewMode = 'table'">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <path d="M9 3H15M9 21H15M3 9H21M3 15H21" stroke="currentColor" stroke-width="2"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  
+  <!-- Grid View -->
+  <div class="users-grid" *ngIf="viewMode === 'grid'">
+    <div class="user-card-small" *ngFor="let user of users">
+      <div class="user-avatar-small">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+          <path d="M6 21V19C6 16.7909 7.79086 15 10 15H14C16.2091 15 18 16.7909 18 19V21" stroke="currentColor" stroke-width="2"/>
+        </svg>
+      </div>
+      
+      <div class="user-info-small">
+        <h4 class="user-name-small">{{ user.name }}</h4>
+        <p class="user-email-small">{{ user.email }}</p>
+        <div class="user-meta">
+          <span class="user-id">ID: {{ user.id }}</span>
+          <span class="role-badge-small">{{ user.roles[0] }}</span>
+        </div>
+      </div>
+      
+      <div class="user-actions-small">
+        <button class="action-btn-small view" (click)="viewUserDetails(user)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <path d="M1 12S5 4 12 4S23 12 23 12S19 20 12 20S1 12 1 12Z" stroke="currentColor" stroke-width="2"/>
+            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </button>
+        <button class="action-btn-small delete" (click)="deleteUser(user.id)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <polyline points="3,6 5,6 21,6" stroke="currentColor" stroke-width="2"/>
+            <path d="M19,6V20C19,21 18,22 17,22H7C6,22 5,21 5,20V6" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Table View -->
+  <div class="users-table-container" *ngIf="viewMode === 'table'">
+    <table class="users-table">
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Contact</th>
+          <th>Role</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td>
+            <div class="table-user-info">
+              <div class="table-user-avatar">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                  <path d="M6 21V19C6 16.7909 7.79086 15 10 15H14C16.2091 15 18 16.7909 18 19V21" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+              <div>
+                <div class="table-user-name">{{ user.name }}</div>
+                <div class="table-user-id">ID: {{ user.id }}</div>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div class="table-contact">
+              <div class="table-email">{{ user.email }}</div>
+              <div class="table-address">{{ user.address }}</div>
+            </div>
+          </td>
+          <td>
+            <span class="role-badge">{{ user.roles.join(', ') }}</span>
+          </td>
+          <td>
+            <div class="table-actions">
+              <button class="action-btn-small view" (click)="viewUserDetails(user)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <path d="M1 12S5 4 12 4S23 12 23 12S19 20 12 20S1 12 1 12Z" stroke="currentColor" stroke-width="2"/>
+                  <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </button>
+              <button class="action-btn-small delete" (click)="deleteUser(user.id)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <polyline points="3,6 5,6 21,6" stroke="currentColor" stroke-width="2"/>
+                  <path d="M19,6V20C19,21 18,22 17,22H7C6,22 5,21 5,20V6" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,74 @@
+<h2 style="color:#1976d2; font-weight:bold; margin-bottom: 20px;">Add Product</h2>
+
+<form (ngSubmit)="onSubmit()" #productForm="ngForm" style="max-width: 450px; background:#f7f9fc; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(25, 118, 210, 0.2); margin-bottom: 40px;">
+  <label for="name" style="font-weight:600; color:#333;">Name:</label><br />
+  <input
+    type="text"
+    id="name"
+    name="name"
+    [(ngModel)]="product.name"
+    required
+    placeholder="Product name"
+    style="width: 100%; margin-bottom: 15px; padding: 8px; border-radius: 5px; border: 1px solid #ccc;"
+  />
+
+  <label for="description" style="font-weight:600; color:#333;">Description:</label><br />
+  <textarea
+    id="description"
+    name="description"
+    [(ngModel)]="product.description"
+    required
+    rows="3"
+    placeholder="Brief product description"
+    style="width: 100%; margin-bottom: 15px; padding: 8px; border-radius: 5px; border: 1px solid #ccc; resize: vertical;"
+  ></textarea>
+
+  <label for="price" style="font-weight:600; color:#333;">Price:</label><br />
+  <input
+    type="number"
+    id="price"
+    name="price"
+    [(ngModel)]="product.price"
+    min="1"
+    required
+    placeholder="Enter price"
+    style="width: 100%; margin-bottom: 15px; padding: 8px; border-radius: 5px; border: 1px solid #ccc;"
+  />
+
+  <label for="quantity" style="font-weight:600; color:#333;">Quantity:</label><br />
+  <input
+    type="number"
+    id="quantity"
+    name="quantity"
+    [(ngModel)]="product.quantity"
+    min="1"
+    required
+    placeholder="Enter quantity"
+    style="width: 100%; margin-bottom: 15px; padding: 8px; border-radius: 5px; border: 1px solid #ccc;"
+  />
+
+  <label for="category" style="font-weight:600; color:#333;">Category:</label><br />
+  <input
+    type="text"
+    id="category"
+    name="category"
+    [(ngModel)]="product.category"
+    required
+    placeholder="Product category"
+    style="width: 100%; margin-bottom: 20px; padding: 8px; border-radius: 5px; border: 1px solid #ccc;"
+  />
+
+  <button
+    type="submit"
+    style="background-color: #1976d2; color: white; padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 16px; width: 100%; transition: background-color 0.3s ease;"
+  >
+    Add Product
+  </button>
+</form>
+
+<div *ngIf="message" style="color: #2e7d32; font-weight: 600; margin-top: 25px; font-size: 16px;">
+  {{ message }}
+</div>
+<div *ngIf="errorMessage" style="color: #d32f2f; font-weight: 600; margin-top: 25px; font-size: 16px;">
+  {{ errorMessage }}
+</div>

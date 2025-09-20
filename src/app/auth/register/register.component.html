@@ -1,0 +1,297 @@
+<!-- Main Container -->
+<div class="auth-container">
+  <!-- Left Side - Form -->
+  <div class="form-section">
+    <div class="form-container">
+      <div class="form-header">
+        <div class="logo">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+            <path d="M7 4V2C7 1.45 7.45 1 8 1H16C16.55 1 17 1.45 17 2V4H20C20.55 4 21 4.45 21 5S20.55 6 20 6H19V19C19 20.1 18.1 21 17 21H7C5.9 21 5 20.1 5 19V6H4C3.45 6 3 5.55 3 5S3.45 4 4 4H7ZM9 3V4H15V3H9ZM7 6V19H17V6H7Z" fill="currentColor"/>
+          </svg>
+          <span>Eshopping Zone</span>
+        </div>
+        <h2>Create Account</h2>
+        <p>Join thousands of satisfied customers</p>
+      </div>
+
+      <!-- Alert Messages -->
+      <div *ngIf="errorMessage" class="alert alert-error">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+          <line x1="15" y1="9" x2="9" y2="15" stroke="currentColor" stroke-width="2"/>
+          <line x1="9" y1="9" x2="15" y2="15" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        {{ errorMessage }}
+      </div>
+
+      <div *ngIf="successMessage" class="alert alert-success">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        {{ successMessage }}
+      </div>
+
+      <form (ngSubmit)="onRegister()" #registerForm="ngForm" class="register-form">
+        <!-- Name Field -->
+        <div class="input-group">
+          <label for="name" class="input-label">Full Name</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" stroke-width="2"/>
+              <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              [(ngModel)]="user.name"
+              required
+              #name="ngModel"
+              class="form-input"
+              placeholder="Enter your full name"
+              autocomplete="name"
+            />
+          </div>
+          <div *ngIf="name.invalid && name.touched" class="error-message">
+            Full name is required
+          </div>
+        </div>
+
+        <!-- Username Field -->
+        <div class="input-group">
+          <label for="username" class="input-label">Username</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 14C8.13401 14 5 17.134 5 21H19C19 17.134 15.866 14 12 14Z" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              [(ngModel)]="user.username"
+              required
+              #username="ngModel"
+              class="form-input"
+              placeholder="Choose a username"
+              autocomplete="username"
+            />
+          </div>
+          <div *ngIf="username.invalid && username.touched" class="error-message">
+            Username is required
+          </div>
+        </div>
+
+        <!-- Email Field -->
+        <div class="input-group">
+          <label for="email" class="input-label">Email Address</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="currentColor" stroke-width="2"/>
+              <polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              [(ngModel)]="user.email"
+              required
+              email
+              #email="ngModel"
+              class="form-input"
+              placeholder="Enter your email"
+              autocomplete="email"
+            />
+          </div>
+          <div *ngIf="email.invalid && email.touched" class="error-message">
+            Please enter a valid email address
+          </div>
+        </div>
+
+        <!-- Password Field -->
+        <div class="input-group">
+          <label for="password" class="input-label">Password</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke="currentColor" stroke-width="2"/>
+              <circle cx="12" cy="16" r="1" stroke="currentColor" stroke-width="2"/>
+              <path d="M7 11V7C7 5.67392 7.52678 4.40215 8.46447 3.46447C9.40215 2.52678 10.6739 2 12 2C13.3261 2 14.5979 2.52678 15.5355 3.46447C16.4732 4.40215 17 5.67392 17 7V11" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              [(ngModel)]="user.password"
+              required
+              #password="ngModel"
+              class="form-input"
+              placeholder="Create a password"
+              autocomplete="new-password"
+            />
+          </div>
+          <div *ngIf="password.invalid && password.touched" class="error-message">
+            Password is required
+          </div>
+        </div>
+
+        <!-- Address Field -->
+        <div class="input-group">
+          <label for="address" class="input-label">Address</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M21 10C21 17 12 23 12 23S3 17 3 10C3 7.61305 3.94821 5.32387 5.63604 3.63604C7.32387 1.94821 9.61305 1 12 1C14.3869 1 16.6761 1.94821 18.364 3.63604C20.0518 5.32387 21 7.61305 21 10Z" stroke="currentColor" stroke-width="2"/>
+              <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <input
+              type="text"
+              id="address"
+              name="address"
+              [(ngModel)]="user.address"
+              required
+              #address="ngModel"
+              class="form-input"
+              placeholder="Enter your address"
+              autocomplete="address-line1"
+            />
+          </div>
+          <div *ngIf="address.invalid && address.touched" class="error-message">
+            Address is required
+          </div>
+        </div>
+
+        <!-- Role Selection -->
+        <div class="input-group">
+          <label for="role" class="input-label">Account Type</label>
+          <div class="role-selection">
+            <label class="role-option" [class.selected]="user.role === 'CUSTOMER'">
+              <input
+                type="radio"
+                name="role"
+                value="CUSTOMER"
+                [(ngModel)]="user.role"
+                class="role-radio"
+              />
+              <div class="role-card">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <div>
+                  <h4>Customer</h4>
+                  <p>Shop and buy products</p>
+                </div>
+              </div>
+            </label>
+            
+            <label class="role-option" [class.selected]="user.role === 'MERCHANT'">
+              <input
+                type="radio"
+                name="role"
+                value="MERCHANT"
+                [(ngModel)]="user.role"
+                class="role-radio"
+              />
+              <div class="role-card">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M16 11V7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7V11M5 9H19L20 21H4L5 9Z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <div>
+                  <h4>Merchant</h4>
+                  <p>Sell your products</p>
+                </div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Terms and Conditions -->
+        <div class="terms-group">
+          <label class="checkbox-label">
+            <input type="checkbox" class="checkbox" required>
+            <span class="checkmark"></span>
+            <span>I agree to the <a href="#" class="link">Terms of Service</a> and <a href="#" class="link">Privacy Policy</a></span>
+          </label>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          [disabled]="registerForm.invalid || isLoading"
+          class="submit-btn"
+          [class.loading]="isLoading"
+        >
+          <span *ngIf="!isLoading">Create Account</span>
+          <span *ngIf="isLoading" class="loading-spinner">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2V6M12 18V22M4.93 4.93L7.76 7.76M16.24 16.24L19.07 19.07M2 12H6M18 12H22M4.93 19.07L7.76 16.24M16.24 7.76L19.07 4.93" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Creating account...
+          </span>
+        </button>
+
+        <!-- Login Link -->
+        <div class="login-link">
+          <span>Already have an account?</span>
+          <a routerLink="/login" class="link">Sign in</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Right Side - Benefits -->
+  <div class="benefits-section">
+    <div class="benefits-content">
+      <h1 class="benefits-title">Join Our Community</h1>
+      <p class="benefits-subtitle">Discover amazing products and great deals</p>
+      
+      <div class="benefits-list">
+        <div class="benefit">
+          <div class="benefit-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Fast Delivery</h3>
+            <p>Get your orders delivered quickly and safely to your doorstep</p>
+          </div>
+        </div>
+        
+        <div class="benefit">
+          <div class="benefit-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Secure Shopping</h3>
+            <p>Shop with confidence using our secure payment system</p>
+          </div>
+        </div>
+        
+        <div class="benefit">
+          <div class="benefit-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Best Prices</h3>
+            <p>Find the best deals and competitive prices on quality products</p>
+          </div>
+        </div>
+        
+        <div class="benefit">
+          <div class="benefit-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M14 9V5C14 3.89543 13.1046 3 12 3C10.8954 3 10 3.89543 10 5V9M3 9H21L20 21H4L3 9Z" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Wide Selection</h3>
+            <p>Choose from thousands of products across multiple categories</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

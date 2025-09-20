@@ -1,0 +1,78 @@
+<div class="container">
+  <h2>🧾 Order History</h2>
+
+  <div class="action-buttons">
+    <button (click)="displayAllOrders()">Display All Orders</button>
+  </div>
+
+  <!-- <div class="search-section">
+    <input type="number" placeholder="Enter Order ID" [(ngModel)]="orderIdSearch" />
+    <button (click)="searchByOrderId()">Search Order</button>
+  </div> -->
+
+  <!-- Searched Order Result -->
+  <div *ngIf="showSearchResult && searchResult" class="order-section">
+    <h3>Order #{{ searchResult.id }} | Total: ₹{{ searchResult.totalAmount }}</h3>
+    <p>Date: {{ searchResult.orderDate | date:'medium' }}</p>
+
+    <table class="order-table">
+      <thead>
+        <tr>
+          <th>Item ID</th>
+          <th>Product ID</th>
+          <th>Product Name</th>
+          <th>Quantity</th>
+          <th>Price (₹)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of searchResult.items">
+          <td>{{ item.id }}</td>
+          <td>{{ item.productId }}</td>
+          <td>{{ item.productName || 'Unknown' }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ item.price }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="order-actions">
+      <button class="receipt-button" (click)="downloadReceipt(searchResult)">💾 Download Receipt</button>
+      <button class="delete-button" (click)="deleteOrder(searchResult.id)">🗑️ Delete Order</button>
+    </div>
+  </div>
+
+  <!-- All Orders List -->
+  <div *ngIf="orders.length > 0 && !showSearchResult">
+    <div *ngFor="let order of orders" class="order-section">
+      <h3>Order #{{ order.id }} | Total: ₹{{ order.totalAmount }}</h3>
+      <p>Date: {{ order.orderDate | date:'medium' }}</p>
+
+      <table class="order-table">
+        <thead>
+          <tr>
+            <th>Item ID</th>
+            <th>Product ID</th>
+            <th>Product Name</th>
+            <th>Quantity</th>
+            <th>Price (₹)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of order.items">
+            <td>{{ item.id }}</td>
+            <td>{{ item.productId }}</td>
+            <td>{{ item.productName || 'Unknown' }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.price }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="order-actions">
+        <button class="receipt-button" (click)="downloadReceipt(order)">💾 Download Receipt</button>
+        <button class="delete-button" (click)="deleteOrder(order.id)">🗑️ Delete Order</button>
+      </div>
+    </div>
+  </div>
+</div>

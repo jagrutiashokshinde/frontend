@@ -1,0 +1,107 @@
+<!-- Top Heading -->
+<div style="text-align: center; font-size: 28px; font-weight: bold; margin-top: 10px; font-family: Arial;">
+  Eshopping Zone Application
+</div>
+
+<!-- Navigation Bar -->
+<nav style="display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; font-family: Arial, sans-serif; background-color: #1976d2; color: white; margin-top: 10px;">
+  
+  <!-- Left side: Role-based Navigation -->
+  <div style="display: flex; gap: 20px; align-items: center;">
+    <a routerLink="/home" routerLinkActive="active"
+       style="text-decoration: none; background-color: #87858a; color: #1976d2; font-weight: bold; padding: 8px 16px; border-radius: 5px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2); font-size: 14px;">
+      Home
+    </a>
+
+    <!-- Admin Navigation -->
+    <ng-container *ngIf="userRole === 'admin'">
+      <button (click)="navigateToManageUsers('/manage users')" 
+        style="background-color: white; color: #1976d2; font-weight: bold; padding: 8px 12px; border-radius: 5px; font-size: 14px; border: none; cursor: pointer;">
+  Manage Users
+</button>
+      <a routerLink="/manage-products" style="text-decoration: none; background-color: white; color: #1976d2; font-weight: bold; padding: 8px 12px; border-radius: 5px; font-size: 14px;">
+        Manage Products
+      </a>
+     <button (click)="navigateTo('/view-product')" 
+        style="background-color: white; color: #1976d2; font-weight: bold; padding: 8px 12px; border-radius: 5px; font-size: 14px; border: none; cursor: pointer;">
+  View Product
+</button>
+     <button (click)="navigateTo('/add-product')" 
+        style="background-color: white; color: #1976d2; font-weight: bold; padding: 8px 12px; border-radius: 5px; font-size: 14px; border: none; cursor: pointer;">
+  Add Product
+</button>
+      <a routerLink="/delete-product" style="text-decoration: none; background-color: white; color: #1976d2; font-weight: bold; padding: 8px 12px; border-radius: 5px; font-size: 14px;">
+        Delete Product
+      </a>
+      <button (click)="navigateToUpdate('/update-product')" 
+  style="background-color: white; color: #1976d2; font-weight: bold; padding: 8px 12px; border-radius: 5px; font-size: 14px; border: none; cursor: pointer;">
+  Update Product
+</button>
+      <button (click)="navigateTo('/profile')" 
+  style="background-color: white; color: #1976d2; font-weight: bold; padding: 8px 12px; border-radius: 5px; font-size: 14px; border: none; cursor: pointer;">
+  Profile
+</button>
+    </ng-container>
+
+    <!-- Customer Navigation -->
+    <ng-container *ngIf="userRole === 'customer'">
+      <button (click)="navigateTo('/view-product')" 
+        style="background-color: white; color: #1976d2; font-weight: bold; padding: 8px 12px; border-radius: 5px; font-size: 14px; border: none; cursor: pointer;">
+  View Product
+</button>
+      <button (click)="navigateToMyCart('/my-cart')" 
+        style="background-color: white; color: #1976d2; font-weight: bold; padding: 8px 12px; border-radius: 5px; font-size: 14px; border: none; cursor: pointer;">
+  My Cart
+</button>
+      <button (click)="navigateTo('/profile')" 
+  style="background-color: white; color: #1976d2; font-weight: bold; padding: 8px 12px; border-radius: 5px; font-size: 14px; border: none; cursor: pointer;">
+  Profile
+</button>
+    </ng-container>
+
+    <!-- Merchant Navigation -->
+    <ng-container *ngIf="userRole === 'merchant'">
+     <button (click)="navigateTo('/view-product')" 
+        style="background-color: white; color: #1976d2; font-weight: bold; padding: 8px 12px; border-radius: 5px; font-size: 14px; border: none; cursor: pointer;">
+  View Product
+</button>
+     <button (click)="navigateTo('/add-product')" 
+        style="background-color: white; color: #1976d2; font-weight: bold; padding: 8px 12px; border-radius: 5px; font-size: 14px; border: none; cursor: pointer;">
+  Add Product
+</button>
+    <button (click)="navigateToUpdate('/update-product')" 
+  style="background-color: white; color: #1976d2; font-weight: bold; padding: 8px 12px; border-radius: 5px; font-size: 14px; border: none; cursor: pointer;">
+  Update Product
+</button>
+
+ <button (click)="navigateToDelete('/delete-product')" 
+  style="background-color: white; color: #1976d2; font-weight: bold; padding: 8px 12px; border-radius: 5px; font-size: 14px; border: none; cursor: pointer;">
+  Delete Product
+</button>
+
+      <button (click)="navigateTo('/profile')" 
+  style="background-color: white; color: #1976d2; font-weight: bold; padding: 8px 12px; border-radius: 5px; font-size: 14px; border: none; cursor: pointer;">
+  Profile
+</button>
+    </ng-container>
+
+    <!-- Welcome message -->
+    <span *ngIf="isLoggedIn" style="font-weight: bold;">Welcome, {{ username }}!</span>
+  </div>
+
+  <!-- Right side: Auth Buttons -->
+  <div style="display: flex; gap: 10px;">
+    <ng-container *ngIf="!isLoggedIn; else loggedIn">
+      <a routerLink="/login" style="text-decoration: none; background-color: white; color: #1976d2; font-weight: bold; padding: 8px 16px; border-radius: 5px; font-size: 14px;">Login</a>
+      <a routerLink="/register" style="text-decoration: none; background-color: white; color: #1976d2; font-weight: bold; padding: 8px 16px; border-radius: 5px; font-size: 14px;">Register</a>
+    </ng-container>
+
+    <ng-template #loggedIn>
+      <button (click)="logout()" style="background-color: #d32f2f; color: white; font-weight: bold; padding: 8px 16px; border: none; border-radius: 5px; font-size: 14px; cursor: pointer;">
+        Logout
+      </button>
+    </ng-template>
+  </div>
+</nav>
+
+<hr style="margin: 0; border: none; border-top: 2px solid #1565c0;" />

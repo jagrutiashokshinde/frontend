@@ -1,0 +1,193 @@
+<!-- Header Section -->
+<div class="page-header">
+  <div class="header-content">
+    <h1 class="page-title">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      Checkout
+    </h1>
+    <p class="page-subtitle">Review your order and complete payment</p>
+  </div>
+</div>
+
+<!-- Checkout Container -->
+<div class="checkout-container">
+  <!-- Order Summary Card -->
+  <div class="order-summary-card">
+    <div class="card-header">
+      <h2 class="card-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M16 11V7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7V11M5 9H19L20 21H4L5 9Z" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        {{ isSingleItemOrder ? 'Single Item Order' : 'Order Summary' }}
+      </h2>
+    </div>
+    
+    <div class="total-amount">
+      <div class="amount-label">Total Amount</div>
+      <div class="amount-value">₹{{ totalPrice }}</div>
+    </div>
+    
+    <div class="price-breakdown">
+      <div class="breakdown-row">
+        <span>Price ({{ cartItems.length }} {{ cartItems.length === 1 ? 'item' : 'items' }})</span>
+        <span>₹{{ totalPrice }}</span>
+      </div>
+      <div class="breakdown-row">
+        <span>Delivery Charges</span>
+        <span class="free">FREE</span>
+      </div>
+      <div class="breakdown-row total">
+        <span>Total Payable</span>
+        <span>₹{{ totalPrice }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delivery & Payment Form -->
+  <div class="checkout-form-card">
+    <form (ngSubmit)="placeOrder()" #orderForm="ngForm" class="checkout-form">
+      <!-- Delivery Information -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3 class="section-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M21 10C21 17 12 23 12 23S3 17 3 10C3 7.61305 3.94821 5.32387 5.63604 3.63604C7.32387 1.94821 9.61305 1 12 1C14.3869 1 16.6761 1.94821 18.364 3.63604C20.0518 5.32387 21 7.61305 21 10Z" stroke="currentColor" stroke-width="2"/>
+              <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            Delivery Information
+          </h3>
+        </div>
+
+        <div class="form-group">
+          <label for="phone" class="form-label">Phone Number</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M22 16.92V19.92C22.0011 20.1985 21.9441 20.4742 21.8325 20.7293C21.7209 20.9845 21.5573 21.2136 21.3521 21.4019C21.1468 21.5901 20.9046 21.7335 20.6407 21.8227C20.3769 21.9119 20.0974 21.9451 19.82 21.92C16.7428 21.5856 13.787 20.5341 11.19 18.85C8.77382 17.3147 6.72533 15.2662 5.18999 12.85C3.49997 10.2412 2.44824 7.27099 2.11999 4.18C2.095 3.90347 2.12787 3.62476 2.21649 3.36162C2.30512 3.09849 2.44756 2.85669 2.63476 2.65162C2.82196 2.44655 3.0498 2.28271 3.30379 2.17052C3.55777 2.05833 3.83233 2.00026 4.10999 2H7.10999C7.59344 1.99522 8.06544 2.16708 8.43785 2.48353C8.81026 2.79999 9.06708 3.23945 9.15999 3.72C9.33657 4.68007 9.63248 5.61273 10.04 6.5C10.2 6.89 10.19 7.33 9.99999 7.71L8.80999 9.91C10.1851 12.4135 12.5865 14.8149 15.09 16.19L17.29 15C17.67 14.81 18.11 14.8 18.5 14.96C19.3873 15.3675 20.3199 15.6634 21.28 15.84C21.7658 15.9334 22.2094 16.1938 22.5265 16.5708C22.8437 16.9479 23.0122 17.4240 23 17.91V20.92Z" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <input
+              id="phone"
+              type="tel"
+              class="form-input"
+              required
+              [(ngModel)]="phoneNumber"
+              name="phoneNumber"
+              placeholder="Enter your phone number"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="address" class="form-label">Delivery Address</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z" stroke="currentColor" stroke-width="2"/>
+              <polyline points="9,22 9,12 15,12 15,22" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <textarea
+              id="address"
+              class="form-textarea"
+              required
+              rows="3"
+              [(ngModel)]="address"
+              name="address"
+              placeholder="Enter your complete delivery address"
+            ></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Information -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3 class="section-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <rect x="1" y="4" width="22" height="16" rx="2" ry="2" stroke="currentColor" stroke-width="2"/>
+              <line x1="1" y1="10" x2="23" y2="10" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            Payment Method
+          </h3>
+        </div>
+
+        <div class="payment-options">
+          <label class="payment-option" [class.selected]="paymentMode === 'UPI'">
+            <input
+              type="radio"
+              name="paymentMode"
+              value="UPI"
+              [(ngModel)]="paymentMode"
+              class="payment-radio"
+            />
+            <div class="payment-card">
+              <div class="payment-icon upi">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2"/>
+                  <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2"/>
+                  <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="payment-details">
+                <h4>UPI Payment</h4>
+                <p>Pay using UPI apps like GPay, PhonePe, Paytm</p>
+              </div>
+            </div>
+          </label>
+
+          <label class="payment-option" [class.selected]="paymentMode === 'Cash on Delivery'">
+            <input
+              type="radio"
+              name="paymentMode"
+              value="Cash on Delivery"
+              [(ngModel)]="paymentMode"
+              class="payment-radio"
+            />
+            <div class="payment-card">
+              <div class="payment-icon cod">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 1V23M17 5H9.5C8.57174 5 7.6815 5.36875 7.02513 6.02513C6.36875 6.6815 6 7.57174 6 8.5C6 9.42826 6.36875 10.3185 7.02513 10.9749C7.6815 11.6312 8.57174 12 9.5 12H14.5C15.4283 12 16.3185 12.3687 16.9749 13.0251C17.6312 13.6815 18 14.5717 18 15.5C18 16.4283 17.6312 17.3185 16.9749 17.9749C16.3185 18.6312 15.4283 19 14.5 19H6" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="payment-details">
+                <h4>Cash on Delivery</h4>
+                <p>Pay when your order is delivered</p>
+              </div>
+            </div>
+          </label>
+
+          <label class="payment-option" [class.selected]="paymentMode === 'Card'">
+            <input
+              type="radio"
+              name="paymentMode"
+              value="Card"
+              [(ngModel)]="paymentMode"
+              class="payment-radio"
+            />
+            <div class="payment-card">
+              <div class="payment-icon card">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <rect x="1" y="4" width="22" height="16" rx="2" ry="2" stroke="currentColor" stroke-width="2"/>
+                  <line x1="1" y1="10" x2="23" y2="10" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="payment-details">
+                <h4>Credit/Debit Card</h4>
+                <p>Pay securely using your card</p>
+              </div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Place Order Button -->
+      <div class="form-actions">
+        <button type="submit" class="place-order-btn" [disabled]="!orderForm.form.valid">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          {{ isSingleItemOrder ? 'Pay for Item' : 'Place Order & Pay' }} ₹{{ totalPrice }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

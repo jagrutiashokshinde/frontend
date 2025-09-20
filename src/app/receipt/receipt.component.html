@@ -1,0 +1,67 @@
+<div class="receipt-container" *ngIf="receiptData">
+  <div class="receipt-header">
+    <h2>E-Shopping Zone</h2>
+    <h3>Payment Receipt</h3>
+  </div>
+
+  <div class="receipt-details">
+    <div class="detail-row">
+      <span class="label">Order ID:</span>
+      <span class="value">{{ receiptData.orderId }}</span>
+    </div>
+    <div class="detail-row">
+      <span class="label">Date:</span>
+      <span class="value">{{ receiptData.orderDate }}</span>
+    </div>
+    <div class="detail-row">
+      <span class="label">Customer:</span>
+      <span class="value">{{ receiptData.customerName }}</span>
+    </div>
+    <div class="detail-row">
+      <span class="label">Phone:</span>
+      <span class="value">{{ receiptData.phone }}</span>
+    </div>
+    <div class="detail-row">
+      <span class="label">Address:</span>
+      <span class="value">{{ receiptData.address }}</span>
+    </div>
+    <div class="detail-row">
+      <span class="label">Payment Mode:</span>
+      <span class="value">{{ receiptData.paymentMode }}</span>
+    </div>
+  </div>
+
+  <div class="receipt-items">
+    <h4>Items Purchased:</h4>
+    <table class="items-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Qty</th>
+          <th>Price</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of receiptData.items">
+          <td>{{ item.productName }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>₹{{ item.price }}</td>
+          <td>₹{{ item.totalPrice }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="receipt-total">
+    <div class="total-row">
+      <span class="total-label">Total Amount:</span>
+      <span class="total-value">₹{{ receiptData.totalAmount }}</span>
+    </div>
+  </div>
+
+  <div class="receipt-footer">
+    <p>Thank you for shopping with E-Shopping Zone!</p>
+    <button class="download-btn" (click)="downloadPDF()">📄 Download PDF</button>
+  </div>
+</div>

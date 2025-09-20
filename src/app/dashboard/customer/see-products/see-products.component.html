@@ -1,0 +1,118 @@
+<h2 class="heading">🛍️ Explore Our Products</h2>
+
+<!-- 🔍 Search Bar & Dropdown Container -->
+<div class="search-container-enhanced">
+  <!-- Product Name Search -->
+  <input
+    type="text"
+    [(ngModel)]="productSearch"
+    placeholder="Search products..."
+    class="category-input"
+  />
+  <button (click)="searchByProductName()" class="search-button">🔍</button>
+
+  <!-- Category Dropdown -->
+  <select [(ngModel)]="categorySearch" (change)="searchByCategory()" class="category-dropdown">
+    <option value="">All Categories</option>
+    <option *ngFor="let category of categories" [value]="category">
+      {{ category }}
+    </option>
+  </select>
+</div>
+
+<!-- Error Message -->
+<div *ngIf="errorMessage" class="error">
+  {{ errorMessage }}
+</div>
+
+<!-- Product Grid -->
+<div *ngIf="products.length > 0; else noProducts" class="product-grid">
+  <div class="product-card" *ngFor="let product of paginatedProducts; let i = index">
+    <img [src]="getImage(product)" alt="{{ product.name }}" class="product-img" />
+
+    <div class="product-info">
+      <h3>{{ product.name }}</h3>
+      
+      <!-- Rating Section -->
+      <div class="rating-section">
+        <div class="stars">
+          <span class="star filled">★</span>
+          <span class="star filled">★</span>
+          <span class="star filled">★</span>
+          <span class="star filled">★</span>
+          <span class="star">★</span>
+        </div>
+        <span class="rating-count">({{ (Math.random() * 1000 + 100) | number:'1.0-0' }})</span>
+      </div>
+      
+      <div class="price-section">
+        <span class="currency">₹</span>
+        <span class="price">{{ product.price | number:'1.0-0' }}</span>
+        <span class="original-price">₹{{ (product.price * 1.2) | number:'1.0-0' }}</span>
+      </div>
+      
+      <p class="description">{{ product.description }}</p>
+      <div class="delivery-info">
+        <span class="delivery-text">FREE delivery by tomorrow</span>
+      </div>
+      <p class="details">Category: {{ product.category || 'N/A' }}</p>
+
+      <!-- Add to Cart Button -->
+      <button *ngIf="!product.showAddForm" class="blue-button" (click)="showAddToCartForm(product)">
+        Add to Cart
+      </button>
+
+      <!-- Add to Cart Form -->
+      <div *ngIf="product.showAddForm" class="add-to-cart-form">
+        <form (ngSubmit)="submitAddToCart(product)">
+          <label [for]="'qty-' + i">Quantity:</label>
+          <input
+            id="qty-{{i}}"
+            name="quantity"
+            type="number"
+            min="1"
+            [max]="product.quantity"
+            [(ngModel)]="product.userQuantity"
+            required
+          />
+          <br />
+          <button type="submit" class="green-button">Submit</button>
+          <button type="button" class="cancel-button" (click)="cancelAddToCart(product)">Cancel</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Pagination -->
+<div *ngIf="products.length > itemsPerPage" class="pagination-container">
+  <div class="pagination">
+    <button class="page-btn" (click)="previousPage()" [disabled]="currentPage === 1">
+      ← Previous
+    </button>
+    
+    <div class="page-numbers">
+      <button 
+        *ngFor="let page of getPageNumbers()" 
+        class="page-number" 
+        [class.active]="page === currentPage"
+        (click)="goToPage(page)"
+      >
+        {{ page }}
+      </button>
+    </div>
+    
+    <button class="page-btn" (click)="nextPage()" [disabled]="currentPage === totalPages">
+      Next →
+    </button>
+  </div>
+  
+  <div class="pagination-info">
+    Showing {{ (currentPage - 1) * itemsPerPage + 1 }} - {{ Math.min(currentPage * itemsPerPage, products.length) }} of {{ products.length }} products
+  </div>
+</div>
+
+<!-- No Products Fallback -->
+<ng-template #noProducts>
+  <p class="no-products">No products available.</p>
+</ng-template>
